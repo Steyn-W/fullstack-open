@@ -12,6 +12,7 @@ const App = () => {
 
 const addName = (event) => {
   event.preventDefault()
+  if (persons.some(person => person.name === newName)) { alert(`${newName} is already added to phonebook`) } else { 
   const nameObject = {
     name: newName,
     
@@ -19,7 +20,7 @@ const addName = (event) => {
 
   setPersons(persons.concat(nameObject))
   setNewName('')
-}
+}}
 
   return (
     <div>
