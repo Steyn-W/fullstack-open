@@ -24,6 +24,11 @@
       "name": "Saki Sugimoto",
       "number": "123456789",
       "id": "2WbvV2YUMlo"
+    },
+    {
+      "name": "Carolina",
+      "number": "123456789",
+      "id": "0xCs5IlpqGo"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

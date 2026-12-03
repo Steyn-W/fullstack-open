@@ -6,7 +6,7 @@ import PersonForm from './PersonForm'
 
 import Persons from './Persons'
 
-import axios from 'axios'
+import personService from './services/persons'
 
 const App = () => {
   const [persons, setPersons] = useState([])
@@ -18,10 +18,12 @@ const App = () => {
   const [newSearch, setNewSearch] = useState('')
 
   useEffect(() => {
-    axios
-    .get('http://localhost:3001/persons').then(response => {
+    personService.getAll().then(initialPersons => {
+      setPersons(initialPersons)
+    })
+  }, [])
       
-      setPersons(response.data)})}, [])
+      
 
   const handleNameChange = (event) => {
   setNewName(event.target.value)
@@ -43,10 +45,8 @@ const addName = (event) => {
     number: newNumber
   }
 
-  axios
-  .post('http://localhost:3001/persons', nameObject)
-  .then(response => {
-    setPersons(persons.concat(response.data))
+  personService.create(nameObject).then(response => {
+    setPersons(persons.concat(response))
     setNewName('')
     setNewNumber('')
   })
