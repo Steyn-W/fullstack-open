@@ -39,11 +39,21 @@ const handleSearchChange = (event) => {
 
 const addName = (event) => {
   event.preventDefault()
-  if (persons.some(person => person.name === newName)) { alert(`${newName} is already added to phonebook`) } else { 
-  const nameObject = {
-    name: newName,
-    number: newNumber
-  }
+  const existingPerson = persons.find(person => person.name === newName)
+  if (existingPerson) {
+    if (window.confirm(`${newName} is already added to phonebook`)) {
+      const updatedPerson = { ...existingPerson, number: newNumber }
+      personService.update(existingPerson.id, updatedPerson).then(response => {
+        setPersons(persons.map(person => person.id === existingPerson.id ? response : person))
+        setNewName('')
+        setNewNumber('')
+      })
+    }
+  } else {
+    const nameObject = {
+      name: newName,
+      number: newNumber
+    }
 
   personService.create(nameObject).then(response => {
     setPersons(persons.concat(response))
