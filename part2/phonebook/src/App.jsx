@@ -43,9 +43,13 @@ const addName = (event) => {
     number: newNumber
   }
 
-  setPersons(persons.concat(nameObject))
-  setNewName('')
-  setNewNumber('')
+  axios
+  .post('http://localhost:3001/persons', nameObject)
+  .then(response => {
+    setPersons(persons.concat(response.data))
+    setNewName('')
+    setNewNumber('')
+  })
 }}
 
   return (
