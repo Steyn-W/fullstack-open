@@ -19,16 +19,6 @@
       "name": "Mary Poppendieck",
       "number": "39-23-6423122",
       "id": "4"
-    },
-    {
-      "name": "Saki Sugimoto",
-      "number": "123456789",
-      "id": "2WbvV2YUMlo"
-    },
-    {
-      "name": "Carolina",
-      "number": "123456789",
-      "id": "0xCs5IlpqGo"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

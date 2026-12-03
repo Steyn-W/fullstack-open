@@ -52,6 +52,15 @@ const addName = (event) => {
   })
 }}
 
+const deletePerson = (id) => {
+  if (window.confirm('Are you sure you want to delete this person?')) {
+  personService.remove(id).then(() => {
+    setPersons(persons.filter(person => person.id !== id))
+  })
+}
+}
+
+
   return (
     <div>
       <h2>Phonebook</h2>
@@ -59,7 +68,7 @@ const addName = (event) => {
       <h2>add a new</h2>
       <PersonForm addName={addName} newName={newName} handleNameChange={handleNameChange} newNumber={newNumber} handleNumberChange={handleNumberChange} />
       <h2>Numbers</h2>
-      <Persons persons={persons} newSearch={newSearch} />
+      <Persons persons={persons} newSearch={newSearch} deletePerson={deletePerson} />
       
     </div>
   )
