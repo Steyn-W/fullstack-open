@@ -8,9 +8,13 @@ import Persons from './Persons'
 
 import personService from './services/persons'
 
+import Notification from './Notification'
+
 const App = () => {
   const [persons, setPersons] = useState([])
   
+  const [notification, setNotification] = useState(null)
+
   const [newName, setNewName] = useState('')
 
   const [newNumber, setNewNumber] = useState('')
@@ -45,8 +49,14 @@ const addName = (event) => {
       const updatedPerson = { ...existingPerson, number: newNumber }
       personService.update(existingPerson.id, updatedPerson).then(response => {
         setPersons(persons.map(person => person.id === existingPerson.id ? response : person))
+        setNotification(
+          `Updated ${newName}'s number`
+        )
         setNewName('')
         setNewNumber('')
+        setTimeout(() => {
+          setNotification(null)
+        }, 5000)
       })
     }
   } else {
@@ -57,9 +67,17 @@ const addName = (event) => {
 
   personService.create(nameObject).then(response => {
     setPersons(persons.concat(response))
+    setNotification(
+          `Added ${newName}`
+        )
     setNewName('')
     setNewNumber('')
+    setTimeout(() => {
+          setNotification(null)
+        }, 5000)
   })
+  
+        
 }}
 
 const deletePerson = (id) => {
@@ -74,6 +92,7 @@ const deletePerson = (id) => {
   return (
     <div>
       <h2>Phonebook</h2>
+      <Notification message={notification} />
       <Filter newSearch={newSearch} handleSearchChange={handleSearchChange} />
       <h2>add a new</h2>
       <PersonForm addName={addName} newName={newName} handleNameChange={handleNameChange} newNumber={newNumber} handleNumberChange={handleNumberChange} />
@@ -81,6 +100,7 @@ const deletePerson = (id) => {
       <Persons persons={persons} newSearch={newSearch} deletePerson={deletePerson} />
       
     </div>
+
   )
 }
 
