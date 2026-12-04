@@ -1,3 +1,4 @@
+import Weather from './WeatherDisplay.jsx'
 
 const CountriesFilter = (props) => {
   return (
@@ -21,6 +22,7 @@ const CountriesFilter = (props) => {
               </ul>
 
               <img src={props.countryToShow ? props.countryToShow.flags.png : props.filteredCountries[0].flags.png} alt={`Flag of ${props.countryToShow ? props.countryToShow.name.common : props.filteredCountries[0].name.common}`} />
+            <Weather weatherData={props.weatherData} />
             </div>
           : props.filteredCountries.length > 1 && props.searchTerm.length > 0
             ? <ul>
@@ -32,6 +34,7 @@ const CountriesFilter = (props) => {
               </ul>
             : null
       }
+      
     </div>
   )
 }

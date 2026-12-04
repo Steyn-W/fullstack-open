@@ -4,6 +4,10 @@ import countryService from './services/countries'
 
 import CountriesFilter from './CountriesFilter'
 
+import getWeather from './services/weather'
+
+import Weather from './WeatherDisplay'
+
 
 
 const App = () => {
@@ -13,12 +17,27 @@ const App = () => {
 
   const [selectedCountry, setSelectedCountry] = useState(null)
 
+  const [weatherData, setWeatherData] = useState(null)
+
 
 useEffect(() => {
   countryService.getAll().then(initialCountries => {
     setCountries(initialCountries)
   })
 }, [])
+
+useEffect(() => {
+  if (selectedCountry) {
+    const country = countries.find(country => country.cca3 === selectedCountry)
+    if (country && country.capital && country.capital.length > 0) {
+      const capitalCity = country.capital[0]
+      getWeather(capitalCity).then(data => {
+        setWeatherData(data)
+        console.log(data)
+      })
+    }
+  }
+}, [selectedCountry, countries])
 
 const handleSearchChange = (event) => {
   setNewSearch(event.target.value)
@@ -42,7 +61,9 @@ return (
       selectedCountry={selectedCountry}
       onSelectCountry={setSelectedCountry}
       countryToShow={countryToShow}
+      weatherData={weatherData}
     />
+    
   </div>
 )
 }
