@@ -11,6 +11,8 @@ const App = () => {
 
   const [newSearch, setNewSearch] = useState('')
 
+  const [selectedCountry, setSelectedCountry] = useState(null)
+
 
 useEffect(() => {
   countryService.getAll().then(initialCountries => {
@@ -20,11 +22,15 @@ useEffect(() => {
 
 const handleSearchChange = (event) => {
   setNewSearch(event.target.value)
+  setSelectedCountry(null) // Reset selected country when search term changes
+  
 }
 
 const filteredCountries = countries.filter(country =>
   country.name.common.toLowerCase().includes(newSearch.toLowerCase())
 )
+
+const countryToShow = countries.find(country => country.cca3 === selectedCountry)
 
 return (
   <div>
@@ -33,6 +39,9 @@ return (
       searchTerm={newSearch}
       onSearchChange={handleSearchChange}
       filteredCountries={filteredCountries}
+      selectedCountry={selectedCountry}
+      onSelectCountry={setSelectedCountry}
+      countryToShow={countryToShow}
     />
   </div>
 )
