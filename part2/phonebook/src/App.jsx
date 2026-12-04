@@ -15,6 +15,8 @@ const App = () => {
   
   const [notification, setNotification] = useState(null)
 
+  const [notificationType, setNotificationType] = useState('success')
+
   const [newName, setNewName] = useState('')
 
   const [newNumber, setNewNumber] = useState('')
@@ -52,12 +54,25 @@ const addName = (event) => {
         setNotification(
           `Updated ${newName}'s number`
         )
+        setNotificationType('success')
         setNewName('')
         setNewNumber('')
         setTimeout(() => {
           setNotification(null)
         }, 5000)
       })
+      .catch(() => {
+        setNotification(
+          `Information of ${newName} has already been removed from server`
+        )
+        setNotificationType('error')
+        setPersons(persons.filter(person => person.id !== existingPerson.id))
+        setTimeout(() => {
+          setNotification(null)
+        }, 5000)
+        
+    
+  })
     }
   } else {
     const nameObject = {
@@ -70,6 +85,7 @@ const addName = (event) => {
     setNotification(
           `Added ${newName}`
         )
+    setNotificationType('success')
     setNewName('')
     setNewNumber('')
     setTimeout(() => {
@@ -92,7 +108,7 @@ const deletePerson = (id) => {
   return (
     <div>
       <h2>Phonebook</h2>
-      <Notification message={notification} />
+      <Notification message={notification} type={notificationType} />
       <Filter newSearch={newSearch} handleSearchChange={handleSearchChange} />
       <h2>add a new</h2>
       <PersonForm addName={addName} newName={newName} handleNameChange={handleNameChange} newNumber={newNumber} handleNumberChange={handleNumberChange} />
