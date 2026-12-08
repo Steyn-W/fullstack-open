@@ -2,6 +2,8 @@
 const express = require('express')
 const app = express()
 
+app.use(express.json())
+
 let persons = 
     [
     { 
@@ -26,7 +28,7 @@ let persons =
     }
 ]
 
-// Middleware to parse JSON bodies
+
 app.get('/api/persons', (req, res) => {
   res.json(persons)
 })
@@ -51,10 +53,25 @@ app.get('/api/persons/:id', (request, response) => {
   }
 })
 
+// Endpoint to delete a person by ID
 app.delete('/api/persons/:id', (request, response) => {
   const id = request.params.id
   persons = persons.filter(person => person.id !== id)
   response.status(204).end()
+})
+
+// Endpoint to add a new person
+app.post('/api/persons', (request, response) => {
+  const body = request.body
+
+  const newPerson = {
+    id: Math.floor(Math.random() * 1000000).toString(),
+    name: body.name,
+    number: body.number
+  }
+
+  persons = persons.concat(newPerson)
+  response.json(newPerson)
 })
 
 const PORT = 3001

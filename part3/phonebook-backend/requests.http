@@ -4,4 +4,17 @@ DELETE http://localhost:3001/api/persons/2
 
 GET http://localhost:3001/api/persons
 
+###
+
+POST http://localhost:3001/api/persons
+Content-Type: application/json
+
+{
+  "name": "Wian Steyn",
+  "number": "082-1234567"
+}
+
+###
+
+GET http://localhost:3001/api/persons/644667
 
