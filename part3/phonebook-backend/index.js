@@ -2,7 +2,7 @@
 const express = require('express')
 const app = express()
 
-const persons = 
+let persons = 
     [
     { 
       "id": "1",
@@ -26,11 +26,12 @@ const persons =
     }
 ]
 
-
+// Middleware to parse JSON bodies
 app.get('/api/persons', (req, res) => {
   res.json(persons)
 })
 
+// Endpoint to get information about the phonebook
 app.get('/info', (req, res) => {
   const info = `
     <p>Phonebook has info for ${persons.length} people</p>
@@ -39,6 +40,7 @@ app.get('/info', (req, res) => {
   res.send(info)
 })
 
+// Endpoint to get a specific person by ID
 app.get('/api/persons/:id', (request, response) => {
   const id = request.params.id
   const person = persons.find(person => person.id === id)
@@ -47,6 +49,12 @@ app.get('/api/persons/:id', (request, response) => {
   } else {
     response.status(404).end()
   }
+})
+
+app.delete('/api/persons/:id', (request, response) => {
+  const id = request.params.id
+  persons = persons.filter(person => person.id !== id)
+  response.status(204).end()
 })
 
 const PORT = 3001
