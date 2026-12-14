@@ -81,21 +81,18 @@ app.post('/api/persons', (request, response) => {
     })
   }
 
-  if (persons.find(person => person.name === body.name)) {
-    return response.status(400).json({
-      error: 'name must be unique'
-    })
-  }
+  const person = new Person({
 
-  const newPerson = {
-    id: Math.floor(Math.random() * 1000000).toString(),
     name: body.name,
-    number: body.number
-  }
+    number: body.number,
+  })
 
-  persons = persons.concat(newPerson)
-  response.json(newPerson)
-})
+  person.save().then(savedPerson => {
+    response.json(savedPerson)
+  })
+  })
+
+  
 
 app.use(express.static('dist'))
 
