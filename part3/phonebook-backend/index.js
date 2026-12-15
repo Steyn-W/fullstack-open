@@ -45,23 +45,34 @@ app.get('/api/persons', (req, res) => {
 })
 
 // Endpoint to get information about the phonebook
-app.get('/info', (req, res) => {
-  const info = `
-    <p>Phonebook has info for ${persons.length} people</p>
-    <p>${new Date()}</p>
-  `
-  res.send(info)
+app.get('/info', (req, res, next) => {
+  Person.countDocuments().then(count => {
+    const info = `
+      <p>Phonebook has info for ${count} people</p>
+      <p>${new Date()}</p>
+    `
+    res.send(info)
+  })
+  .catch(error => {
+    next(error)
+  })
 })
 
 // Endpoint to get a specific person by ID
-app.get('/api/persons/:id', (request, response) => {
+app.get('/api/persons/:id', (request, response, next) => {
   const id = request.params.id
-  const person = persons.find(person => person.id === id)
-  if (person) {
-    response.json(person)
-  } else {
-    response.status(404).end()
-  }
+  Person.findById(id)
+    .then(person => {
+      if (person) {
+        response.json(person)
+      } else {
+        response.status(404).end()
+      }
+      
+    })
+    .catch(error => {
+      next(error)
+    })
 })
 
 // Endpoint to delete a person by ID
