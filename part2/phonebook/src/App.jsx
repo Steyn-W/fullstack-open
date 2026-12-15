@@ -49,8 +49,8 @@ const addName = (event) => {
   if (existingPerson) {
     if (window.confirm(`${newName} is already added to phonebook`)) {
       const updatedPerson = { ...existingPerson, number: newNumber }
-      personService.update(existingPerson.id, updatedPerson).then(response => {
-        setPersons(persons.map(person => person.id === existingPerson.id ? response : person))
+      personService.update(existingPerson._id, updatedPerson).then(response => {
+        setPersons(persons.map(person => person._id === existingPerson._id ? response : person))
         setNotification(
           `Updated ${newName}'s number`
         )
@@ -66,7 +66,7 @@ const addName = (event) => {
           `Information of ${newName} has already been removed from server`
         )
         setNotificationType('error')
-        setPersons(persons.filter(person => person.id !== existingPerson.id))
+        setPersons(persons.filter(person => person._id !== existingPerson._id))
         setTimeout(() => {
           setNotification(null)
         }, 5000)
@@ -99,7 +99,7 @@ const addName = (event) => {
 const deletePerson = (id) => {
   if (window.confirm('Are you sure you want to delete this person?')) {
   personService.remove(id).then(() => {
-    setPersons(persons.filter(person => person.id !== id))
+    setPersons(persons.filter(person => person._id !== id))
   })
 }
 }
