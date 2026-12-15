@@ -66,9 +66,14 @@ app.get('/api/persons/:id', (request, response) => {
 
 // Endpoint to delete a person by ID
 app.delete('/api/persons/:id', (request, response) => {
-  const id = request.params.id
-  persons = persons.filter(person => person.id !== id)
-  response.status(204).end()
+  Person.findByIdAndDelete(request.params.id)
+    .then(result => {
+      response.status(204).end()
+    })
+    .catch(error => {
+      console.error(error)
+      response.status(400).send({ error: 'malformatted id' })
+    })
 })
 
 // Endpoint to add a new person
