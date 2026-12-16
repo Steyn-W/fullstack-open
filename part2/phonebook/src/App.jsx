@@ -92,6 +92,15 @@ const addName = (event) => {
           setNotification(null)
         }, 5000)
   })
+  .catch(error => {
+    setNotification(
+      `Error: ${error.response.data.error}`
+    )
+    setNotificationType('error')
+    setTimeout(() => {
+      setNotification(null)
+    }, 5000)
+  })
   
         
 }}
