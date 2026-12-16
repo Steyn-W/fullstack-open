@@ -42,6 +42,9 @@ app.get('/api/persons', (req, res) => {
   Person.find({}).then(persons => {
     res.json(persons)
   })
+  .catch(error => {
+    next(error)
+  })
 })
 
 // Endpoint to get information about the phonebook
