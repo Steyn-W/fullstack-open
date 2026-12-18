@@ -37,10 +37,30 @@ const mostBlogs = (blogs) => {
     }
   }
 
+const mostLikes = (blogs) => {
+  if (blogs.length === 0) {
+    return null
+  }
+
+  const authorLikes = {}
+  blogs.forEach(blog => {
+    authorLikes[blog.author] = (authorLikes[blog.author] || 0) + blog.likes
+  })
+
+  const maxLikes = Math.max(...Object.values(authorLikes))
+  const authorWithMostLikes = Object.keys(authorLikes).find(author => authorLikes[author] === maxLikes)
+
+  return {
+    author: authorWithMostLikes,
+    likes: authorLikes[authorWithMostLikes]
+  }
+}
 
 module.exports = {
   dummy,
   totalLikes,
   favoriteBlog,
-  mostBlogs
-}
+  mostBlogs,
+  mostLikes
+}   
+  
