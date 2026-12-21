@@ -106,6 +106,29 @@ test('a blog can be deleted', async () => {
   assert.strictEqual(deletedBlog, null)
 })
 
+test('a blogs likes can be updated', async () => {
+  const newBlog = {
+    title: 'Test Blog to Delete',
+    author: 'Test Author',
+    url: 'https://test-url.com',
+    likes: 5
+  }
+
+  const blog = await api
+    .post('/api/blogs')
+    .send(newBlog)
+    .expect(201)
+    .expect('Content-Type', /application\/json/)
+
+  await api
+    .put(`/api/blogs/${blog.body.id}`)
+    .send({ likes: 10 })
+    .expect(200)
+
+  const updatedBlog = await Blog.findById(blog.body.id)
+  assert.strictEqual(updatedBlog.likes, 10)
+})
+
 after(async () => {
   await mongoose.connection.close()
 })
