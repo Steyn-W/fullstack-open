@@ -58,6 +58,32 @@ test('blog without likes defaults to 0', async () => {
   assert.strictEqual(response.body.likes, 0)
 })
 
+test('blog without title returns 400', async () => {
+  const newBlog = {
+    author: 'Test Author',
+    url: 'https://test-url.com',
+    likes: 5
+  }
+
+  await api
+    .post('/api/blogs')
+    .send(newBlog)
+    .expect(400)
+})
+
+test('blog without url returns 400', async () => {
+  const newBlog = {
+    title: 'Test Blog Without URL',
+    author: 'Test Author',
+    likes: 5
+  }
+
+  await api
+    .post('/api/blogs')
+    .send(newBlog)
+    .expect(400)
+})
+
 after(async () => {
   await mongoose.connection.close()
 })
