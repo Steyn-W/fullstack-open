@@ -4,6 +4,7 @@ const supertest = require('supertest')
 const app = require('../app')
 const config = require('../utils/config')
 const assert = require('node:assert')
+const Blog = require('../models/blog')
 
 const api = supertest(app)
 
@@ -18,6 +19,27 @@ test('blogs are returned as json', async () => {
     .expect('Content-Type', /application\/json/)
 
     assert.strictEqual(response.body.every(blog => Object.hasOwn(blog, 'id')), true)
+})
+
+
+test('a valid blog can be added', async () => {
+  const blogsAtStart = await Blog.find({})
+  const initialLength = blogsAtStart.length
+  const newBlog = {
+    title: 'Test Blog',
+    author: 'Test Author',
+    url: 'https://test-url.com',
+    likes: 5
+  }
+
+  await api
+    .post('/api/blogs')
+    .send(newBlog)
+    .expect(201)
+    .expect('Content-Type', /application\/json/)
+
+  const blogsAtEnd = await Blog.find({})
+  assert.strictEqual(blogsAtEnd.length, initialLength + 1)
 })
 
 after(async () => {
