@@ -84,6 +84,28 @@ test('blog without url returns 400', async () => {
     .expect(400)
 })
 
+test('a blog can be deleted', async () => {
+  const newBlog = {
+    title: 'Test Blog to Delete',
+    author: 'Test Author',
+    url: 'https://test-url.com',
+    likes: 5
+  }
+
+  const blog = await api
+    .post('/api/blogs')
+    .send(newBlog)
+    .expect(201)
+    .expect('Content-Type', /application\/json/)
+
+  await api
+    .delete(`/api/blogs/${blog.body.id}`)
+    .expect(204)
+
+  const deletedBlog = await Blog.findById(blog.body.id)
+  assert.strictEqual(deletedBlog, null)
+})
+
 after(async () => {
   await mongoose.connection.close()
 })
