@@ -1,0 +1,8 @@
+{
+    "markdown.editor.quickSuggestions": true,
+    "emmet.useInlineCompletions": true,
+    "terminal.integrated.suggest.quickSuggestions": {
+        "unknown": "on",
+        "commands": "on"
+    }
+}
