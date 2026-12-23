@@ -8,8 +8,32 @@ const Blog = require('../models/blog')
 
 const api = supertest(app)
 
+let token = null
+
 before(async () => {
   await mongoose.connect(config.MONGODB_URI, { family: 4 })
+
+   const newUser = {
+    username: 'testuser88',
+    name: 'Test User',
+    password: 'password123'
+    }
+
+    await api
+    .post('/api/users')
+    .send(newUser)
+    .expect(201)
+    .expect('Content-Type', /application\/json/)
+
+    const loginResponse = await api
+    .post('/api/login')
+    .send({
+    username: newUser.username,
+    password: newUser.password
+    })
+
+    token = loginResponse.body.token
+
 })
 
 test('blogs are returned as json', async () => {
@@ -34,6 +58,7 @@ test('a valid blog can be added', async () => {
 
   await api
     .post('/api/blogs')
+    .set('Authorization', `Bearer ${token}`)
     .send(newBlog)
     .expect(201)
     .expect('Content-Type', /application\/json/)
@@ -51,6 +76,7 @@ test('blog without likes defaults to 0', async () => {
 
   const response = await api
     .post('/api/blogs')
+    .set('Authorization', `Bearer ${token}`)
     .send(newBlog)
     .expect(201)
     .expect('Content-Type', /application\/json/)
@@ -67,6 +93,7 @@ test('blog without title returns 400', async () => {
 
   await api
     .post('/api/blogs')
+    .set('Authorization', `Bearer ${token}`)
     .send(newBlog)
     .expect(400)
 })
@@ -80,6 +107,7 @@ test('blog without url returns 400', async () => {
 
   await api
     .post('/api/blogs')
+    .set('Authorization', `Bearer ${token}`)
     .send(newBlog)
     .expect(400)
 })
@@ -94,6 +122,7 @@ test('a blog can be deleted', async () => {
 
   const blog = await api
     .post('/api/blogs')
+    .set('Authorization', `Bearer ${token}`)
     .send(newBlog)
     .expect(201)
     .expect('Content-Type', /application\/json/)
@@ -116,6 +145,7 @@ test('a blogs likes can be updated', async () => {
 
   const blog = await api
     .post('/api/blogs')
+    .set('Authorization', `Bearer ${token}`)
     .send(newBlog)
     .expect(201)
     .expect('Content-Type', /application\/json/)

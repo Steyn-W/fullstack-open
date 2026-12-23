@@ -67,3 +67,29 @@ Content-Type: application/json
   "username": "wian",
   "password": "secret12"
 }
+
+###
+
+POST http://localhost:3003/api/blogs
+Content-Type: application/json
+Authorization: Bearer invalidtoken123
+
+{
+  "title": "Testing Authentication",
+  "author": "Wian",
+  "url": "https://example.com",
+  "likes": 5
+}
+
+###
+
+POST http://localhost:3003/api/blogs
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6IndpYW4iLCJpZCI6IjZiMmE3NDczYjRjODc3YjI3MzJkZjk0MCIsImlhdCI6MTc5ODAzODEzOX0.Q_KuqUVAQCf7tIlk6ekVmwUUGaUpMdOEI2CXedpSrdU
+
+{
+  "title": "Testing Authentication",
+  "author": "Wian",
+  "url": "https://example.com",
+  "likes": 5
+}
