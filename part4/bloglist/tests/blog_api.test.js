@@ -129,6 +129,7 @@ test('a blog can be deleted', async () => {
 
   await api
     .delete(`/api/blogs/${blog.body.id}`)
+    .set('Authorization', `Bearer ${token}`)
     .expect(204)
 
   const deletedBlog = await Blog.findById(blog.body.id)
