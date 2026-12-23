@@ -28,9 +28,9 @@ blogRouter.post('/', userExtractor, async (request, response) => {
 
 blogRouter.delete('/:id', userExtractor, async (request, response) => {
   const blog = await Blog.findById(request.params.id)
-  
+
   if (blog === null) {
-  return response.status(404).json({ error: 'blog not found' })
+    return response.status(404).json({ error: 'blog not found' })
   }
 
 

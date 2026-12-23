@@ -160,6 +160,27 @@ test('a blogs likes can be updated', async () => {
   assert.strictEqual(updatedBlog.likes, 10)
 })
 
+test('adding a blog without a token returns 401', async () => {
+  const blogsAtStart = await Blog.find({})
+  const initialLength = blogsAtStart.length
+
+  const newBlog = {
+    title: 'Test Blog',
+    author: 'Test Author',
+    url: 'https://test-url.com',
+    likes: 5
+  }
+
+  await api
+    .post('/api/blogs')
+    .send(newBlog)
+    .expect(401)
+    .expect('Content-Type', /application\/json/)
+
+  const blogsAtEnd = await Blog.find({})
+  assert.strictEqual(blogsAtEnd.length, initialLength)
+})
+
 after(async () => {
   await mongoose.connection.close()
 })
