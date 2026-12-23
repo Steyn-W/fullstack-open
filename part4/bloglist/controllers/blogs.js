@@ -1,7 +1,6 @@
 const blogRouter = require('express').Router()
 const Blog = require('../models/blog')
-const User = require('../models/user')
-const jwt = require('jsonwebtoken')
+const { userExtractor } = require('../utils/middleware')
 
 blogRouter.get('/', async (request, response) => {
   const blogs = await Blog.find({})
@@ -10,14 +9,10 @@ blogRouter.get('/', async (request, response) => {
 })
 
 
-blogRouter.post('/', async (request, response) => {
+blogRouter.post('/', userExtractor, async (request, response) => {
   const blog = new Blog(request.body)
-  const decodedToken = jwt.verify(request.token, process.env.SECRET)
 
-  const user = await User.findById(decodedToken.id)
-  if (user === null) {
-    return response.status(401).json({ error: 'no users found' })
-  }
+  const user = request.user
 
   if (!request.body.title || !request.body.url) {
     return response.status(400).json({ error: 'title or url missing' })
@@ -31,16 +26,17 @@ blogRouter.post('/', async (request, response) => {
   response.status(201).json(result)
 })
 
-blogRouter.delete('/:id', async (request, response) => {
+blogRouter.delete('/:id', userExtractor, async (request, response) => {
   const blog = await Blog.findById(request.params.id)
-
+  
   if (blog === null) {
-    return response.status(404).json({ error: 'blog not found' })
+  return response.status(404).json({ error: 'blog not found' })
   }
-  const decodedToken = jwt.verify(request.token, process.env.SECRET)
-  if (blog.user.toString() === decodedToken.id.toString()) {
+
+
+  if (blog.user.toString() === request.user._id.toString()) {
     await Blog.findByIdAndDelete(request.params.id)
-     return response.status(204).end()
+    return response.status(204).end()
   }
   else {
     return response.status(403).json({ error: 'only the author of the blog can delete it' })
