@@ -48,3 +48,22 @@ Content-Type: application/json
   "password": "12"
 }
 
+###
+
+POST http://localhost:3003/api/login
+Content-Type: application/json
+
+{
+  "username": "wian",
+  "password": "secret123"
+}
+
+###
+
+POST http://localhost:3003/api/login
+Content-Type: application/json
+
+{
+  "username": "wian",
+  "password": "secret12"
+}
