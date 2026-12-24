@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import Blog from './components/Blog'
 import blogService from './services/blogs'
 import loginService from './services/login'
+import Notification from './components/Notification'
 
 
 const App = () => {
@@ -10,10 +11,21 @@ const App = () => {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [user, setUser] = useState(null)
-  const [errorMessage, setErrorMessage] = useState(null)
+  const [notification, setNotification] = useState(null)
+  const [notificationType, setNotificationType] = useState(null)
   const [title, setTitle] = useState('')
   const [author, setAuthor] = useState('')
   const [url, setUrl] = useState('')
+
+  const showNotification = (message, type) => {
+    setNotification(message)
+    setNotificationType(type)
+
+    setTimeout(() => {
+      setNotification(null)
+      setNotificationType(null)
+    }, 5000)
+  }
 
   const handleLogin = async event => {
     event.preventDefault()
@@ -26,10 +38,8 @@ const App = () => {
       setUsername('')
       setPassword('')
     } catch {
-      setErrorMessage('wrong credentials')
-      setTimeout(() => {
-        setErrorMessage(null)
-      }, 5000)
+      showNotification('wrong credentials', 'error')
+
     }
   }
 
@@ -108,6 +118,7 @@ const App = () => {
     setTitle('')
     setAuthor('')
     setUrl('')
+    showNotification(`a new blog ${newBlog.title} by ${newBlog.author} added`, 'success')
   }
 
   const handleLogout = () => {
@@ -135,6 +146,7 @@ const App = () => {
   return (
     <div>
       <h2>blogs</h2>
+      <Notification message={notification} type={notificationType} />
 
 
 
@@ -147,6 +159,7 @@ const App = () => {
           {blogs.map(blog =>
             <Blog key={blog.id} blog={blog} />
           )}
+          <h2>Create New Blog</h2>
           {blogForm()}
         </div>
       )}
