@@ -4,6 +4,7 @@ import blogService from './services/blogs'
 import loginService from './services/login'
 import Notification from './components/Notification'
 import Togglable from './components/Togglable'
+import BlogForm from './components/BlogForm'
 
 
 const App = () => {
@@ -14,9 +15,6 @@ const App = () => {
   const [user, setUser] = useState(null)
   const [notification, setNotification] = useState(null)
   const [notificationType, setNotificationType] = useState(null)
-  const [title, setTitle] = useState('')
-  const [author, setAuthor] = useState('')
-  const [url, setUrl] = useState('')
   const blogFormRef = useRef()
 
   const showNotification = (message, type) => {
@@ -71,58 +69,19 @@ const App = () => {
     </form>
   )
 
-  const blogForm = () => (
-    <form onSubmit={handleCreateBlog}>
-      <div>
-        <label>
-          title
-          <input
-            type="text"
-            value={title}
-            onChange={({ target }) => setTitle(target.value)}
-          />
-        </label>
-      </div>
-      <div>
-        <label>
-          author
-          <input
-            type="text"
-            value={author}
-            onChange={({ target }) => setAuthor(target.value)}
-          />
-        </label>
-      </div>
-      <div>
-        <label>
-          url
-          <input
-            type="url"
-            value={url}
-            onChange={({ target }) => setUrl(target.value)}
-          />
-        </label>
-      </div>
-      <button type="submit">create new</button>
-    </form>
-  )
+  
 
-  const handleCreateBlog = async event => {
-    event.preventDefault()
+  const createBlog = async blogObject => {
+    const newBlog = await blogService.create(blogObject)
 
-    const newBlog = await blogService.create({
-      title,
-      author,
-      url
-    })
+    setBlogs(blogs => [...blogs, newBlog])
 
-    setBlogs([...blogs, newBlog])
-    setTitle('')
-    setAuthor('')
-    setUrl('')
     showNotification(`a new blog ${newBlog.title} by ${newBlog.author} added`, 'success')
+
     blogFormRef.current.toggleVisibility()
   }
+
+
 
   const handleLogout = () => {
     localStorage.removeItem('loggedBlogappUser')
@@ -163,7 +122,7 @@ const App = () => {
             <Blog key={blog.id} blog={blog} />
           )}
           <Togglable buttonLabel="create new blog" ref={blogFormRef}>
-            {blogForm()}
+            <BlogForm createBlog={createBlog} />
           </Togglable>
         </div>
       )}
