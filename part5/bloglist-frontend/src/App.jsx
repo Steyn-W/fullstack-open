@@ -1,8 +1,9 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import Blog from './components/Blog'
 import blogService from './services/blogs'
 import loginService from './services/login'
 import Notification from './components/Notification'
+import Togglable from './components/Togglable'
 
 
 const App = () => {
@@ -16,6 +17,7 @@ const App = () => {
   const [title, setTitle] = useState('')
   const [author, setAuthor] = useState('')
   const [url, setUrl] = useState('')
+  const blogFormRef = useRef()
 
   const showNotification = (message, type) => {
     setNotification(message)
@@ -119,6 +121,7 @@ const App = () => {
     setAuthor('')
     setUrl('')
     showNotification(`a new blog ${newBlog.title} by ${newBlog.author} added`, 'success')
+    blogFormRef.current.toggleVisibility()
   }
 
   const handleLogout = () => {
@@ -159,8 +162,9 @@ const App = () => {
           {blogs.map(blog =>
             <Blog key={blog.id} blog={blog} />
           )}
-          <h2>Create New Blog</h2>
-          {blogForm()}
+          <Togglable buttonLabel="create new blog" ref={blogFormRef}>
+            {blogForm()}
+          </Togglable>
         </div>
       )}
     </div>
