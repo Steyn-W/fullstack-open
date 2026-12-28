@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-const Blog = ({ blog }) => {
+const Blog = ({ blog, updateBlog }) => {
   const [visible, setVisible] = useState(false)
 
 
@@ -24,6 +24,7 @@ const Blog = ({ blog }) => {
           <div>{blog.url}</div>
           <div>{blog.likes}</div>
           <div>{blog.user.name}</div>
+          <button onClick={() => updateBlog(blog)}>like</button>
         </div>
       )}
       <button onClick={toggleVisibility}>{visible ? 'hide' : 'view'}</button>

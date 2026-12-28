@@ -69,7 +69,7 @@ const App = () => {
     </form>
   )
 
-  
+
 
   const createBlog = async blogObject => {
     const newBlog = await blogService.create(blogObject)
@@ -105,6 +105,22 @@ const App = () => {
     }
   }, [])
 
+  const updateBlog = async (blog) => {
+    const changedBlog = {
+      ...blog,
+      likes: blog.likes + 1,
+      user: blog.user.id
+    }
+
+    const returnedBlog = await blogService.update(blog.id, changedBlog)
+
+
+
+    setBlogs(blogs.map(b =>
+      b.id === returnedBlog.id ? returnedBlog : b
+    ))
+  }
+
   return (
     <div>
       <h2>blogs</h2>
@@ -119,7 +135,7 @@ const App = () => {
           <p>{user.name} logged in</p>
           <button onClick={handleLogout}>logout</button>
           {blogs.map(blog =>
-            <Blog key={blog.id} blog={blog} />
+            <Blog key={blog.id} blog={blog} updateBlog={updateBlog} />
           )}
           <Togglable buttonLabel="create new blog" ref={blogFormRef}>
             <BlogForm createBlog={createBlog} />
