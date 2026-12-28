@@ -18,7 +18,7 @@ const Blog = ({ blog, updateBlog }) => {
 
   return (
     <div style={blogStyle}>
-      {blog.title} {blog.author}
+      {blog.title} {blog.author} - {blog.id}
       {visible && (
         <div>
           <div>{blog.url}</div>
